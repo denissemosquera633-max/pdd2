@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="ControlMantenimiento_PU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entidades registradas -->
+        <class>com.mantenimiento.entities.Proveedor</class>
+        <class>com.mantenimiento.entities.Mantenimiento</class>
+        <class>com.mantenimiento.entities.Factura</class>
+
+        <properties>
+            <!-- Configuración de Conexión (Asegúrate del puerto 5433) -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5433/db_mantenimiento"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="4lex6867"/> <!-- PON TU CLAVE AQUÍ -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+
+            <!-- SQL Config -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Acción de base de datos -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+        </properties>
+    </persistence-unit>
+</persistence>
